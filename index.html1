@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NYROX HUB ⚡</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+
+body{
+background:#07080d;
+color:#fff;
+min-height:100vh;
+background-image:
+radial-gradient(circle at 10% 10%,#7c3aed30,transparent 30%),
+radial-gradient(circle at 90% 20%,#06b6d425,transparent 30%);
+}
+
+header{
+position:sticky;
+top:0;
+z-index:10;
+background:#07080ddd;
+backdrop-filter:blur(15px);
+border-bottom:1px solid #252938;
+}
+
+.nav{
+max-width:1200px;
+margin:auto;
+padding:16px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center
+}
+
+.logo{
+font-size:25px;
+font-weight:900
+}
+
+.logo span{
+color:#8b5cf6
+}
+
+.social{
+display:flex;
+gap:8px
+}
+
+.social a{
+color:#fff;
+text-decoration:none;
+border:1px solid #252938;
+padding:9px 12px;
+border-radius:10px;
+background:#11131a
+}
+
+.hero{
+text-align:center;
+max-width:1000px;
+margin:auto;
+padding:60px 20px 30px
+}
+
+.badge{
+display:inline-block;
+padding:8px 14px;
+border-radius:30px;
+background:#171327;
+border:1px solid #49327d;
+color:#c4b5fd;
+margin-bottom:18px
+}
+
+h1{
+font-size:clamp(40px,8vw,75px);
+line-height:1
+}
+
+.gradient{
+background:linear-gradient(90deg,#a78bfa,#22d3ee);
+-webkit-background-clip:text;
+color:transparent
+}
+
+.hero p{
+color:#9ca3af;
+max-width:700px;
+margin:20px auto;
+line-height:1.6
+}
+
+.search{
+width:min(650px,100%);
+padding:16px 20px;
+background:#11131b;
+border:1px solid #292d3b;
+border-radius:15px;
+color:#fff;
+outline:none;
+font-size:16px
+}
+
+.categories{
+max-width:1200px;
+margin:10px auto 25px;
+padding:0 20px;
+display:flex;
+gap:8px;
+overflow:auto
+}
+
+.cat{
+white-space:nowrap;
+padding:9px 15px;
+border-radius:30px;
+border:1px solid #292d3b;
+background:#11131a;
+color:#aaa
+}
+
+.cat.active,.cat:hover{
+color:#fff;
+border-color:#7c3aed;
+background:#21183b
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:0 20px 60px
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px
+}
+
+.card{
+background:linear-gradient(145deg,#11131c,#0d0f16);
+border:1px solid #252938;
+border-radius:18px;
+padding:20px;
+min-height:185px;
+transition:.2s
+}
+
+.card:hover{
+transform:translateY(-5px);
+border-color:#7c3aed
+}
+
+.icon{
+width:48px;
+height:48px;
+display:grid;
+place-items:center;
+background:#1c1930;
+border-radius:14px;
+font-size:24px;
+margin-bottom:15px
+}
+
+.card h3{
+font-size:17px;
+margin-bottom:8px
+}
+
+.card p{
+font-size:13px;
+color:#9ca3af;
+line-height:1.5
+}
+
+.open{
+margin-top:14px;
+padding:9px 12px;
+border:0;
+border-radius:9px;
+background:#6d28d9;
+color:#fff
+}
+
+footer{
+text-align:center;
+border-top:1px solid #252938;
+padding:35px;
+color:#777
+}
+
+footer strong{
+color:#a78bfa
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+z-index:100;
+background:#000c;
+backdrop-filter:blur(8px);
+align-items:center;
+justify-content:center;
+padding:20px
+}
+
+.modal.show{
+display:flex
+}
+
+.box{
+width:min(600px,100%);
+max-height:90vh;
+overflow:auto;
+background:#10121a;
+border:1px solid #303444;
+border-radius:22px;
+padding:25px
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px
+}
+
+.close{
+background:#252936;
+color:white;
+border:0;
+border-radius:9px;
+padding:9px 12px
+}
+
+.input,.textarea{
+width:100%;
+padding:13px;
+margin:7px 0;
+background:#080a10;
+color:white;
+border:1px solid #303444;
+border-radius:11px;
+outline:none
+}
+
+.textarea{
+min-height:120px
+}
+
+.btn{
+width:100%;
+padding:13px;
+margin-top:10px;
+border:0;
+border-radius:11px;
+background:linear-gradient(90deg,#7c3aed,#0891b2);
+color:#fff;
+font-weight:bold
+}
+
+.result{
+margin-top:15px;
+padding:15px;
+background:#080a10;
+border:1px solid #292d3b;
+border-radius:11px;
+white-space:pre-wrap;
+line-height:1.6;
+color:#ddd
+}
+
+@media(max-width:900px){
+.grid{
+grid-template-columns:repeat(3,1fr)
+}
+}
+
+@media(max-width:650px){
+.nav{
+flex-direction:column;
+gap:12px
+}
+
+.grid{
+grid-template-columns:repeat(2,1fr)
+}
+}
+
+@media(max-width:430px){
+.grid{
+grid-template-columns:1fr
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="nav">
+
+<div class="logo">
+NYROX<span>HUB</span> ⚡
+</div>
+
+<div class="social">
+
+<!-- YOUTUBE LINK YAHAN HAI -->
+<a href="https://youtube.com/@TUMHARACHANNEL" target="_blank">
+▶️ YouTube
+</a>
+
+<a href="https://instagram.com/" target="_blank">
+◎ Instagram
+</a>
+
+</div>
+</div>
+</header>
+
+<section class="hero">
+
+<div class="badge">
+⚡ 40 FREE CREATOR & GAMING TOOLS
+</div>
+
+<h1>
+YOUR <span class="gradient">ULTIMATE</span><br>
+TOOL HUB
+</h1>
+
+<p>
+Gaming, YouTube, Instagram, calculators and creator tools —
+everything in one powerful website.
+</p>
+
+<input
+class="search"
+id="search"
+placeholder="🔎 Search any tool..."
+oninput="searchTools()"
+>
+
+</section>
+
+<div class="categories">
+
+<button class="cat active" onclick="filterTools('all',this)">
+All
+</button>
+
+<button class="cat" onclick="filterTools('gaming',this)">
+🎮 Gaming
+</button>
+
+<button class="cat" onclick="filterTools('youtube',this)">
+▶️ YouTube
+</button>
+
+<button class="cat" onclick="filterTools('ai',this)">
+🤖 AI
+</button>
+
+<button class="cat" onclick="filterTools('utility',this)">
+🛠 Utility
+</button>
+
+<button class="cat" onclick="filterTools('social',this)">
+📱 Social
+</button>
+
+</div>
+
+<main class="container">
+<div class="grid" id="grid"></div>
+</main>
+
+<footer>
+Made with ⚡ for <strong>NYROX GAMING</strong>
+<br><br>
+40 Tools • Fast • Mobile Friendly • Free
+</footer>
+
+<div class="modal" id="modal">
+
+<div class="box">
+
+<div class="top">
+
+<h2 id="title"></h2>
+
+<button class="close" onclick="closeModal()">
+✕
+</button>
+
+</div>
+
+<div id="content"></div>
+
+</div>
+</div>
+
+<script>
+
+const tools=[
+
+["🎮","Gaming Tools","Gaming utilities and tools","gaming","gaming"],
+
+["🖼️","AI Thumbnail Maker","Create thumbnail ideas","ai","thumbnail"],
+
+["🎬","AI Video Script Generator","Generate video scripts","ai","script"],
+
+["📝","YouTube Title Generator","Create catchy titles","youtube","title"],
+
+["💰","YouTube Earnings Calculator","Calculate estimated earnings","youtube","earnings"],
+
+["📊","YouTube Views Calculator","Calculate RPM","youtube","views"],
+
+["🎵","Copyright-Free Music Finder","Find music sources","youtube","music"],
+
+["🚗","Car Simulator 2 Database","Car information tool","gaming","car"],
+
+["📰","Gaming News","Gaming news dashboard","gaming","news"],
+
+["🏆","Gaming Tournament","Tournament tool","gaming","tournament"],
+
+["🤖","AI Image Generator","Create image prompts","ai","image"],
+
+["✨","AI Photo Enhancer","Photo enhancement ideas","ai","enhancer"],
+
+["🎨","Logo Maker","Create logo ideas","ai","logo"],
+
+["📱","Instagram Bio Generator","Create Instagram bios","social","bio"],
+
+["#️⃣","Hashtag Generator","Generate hashtags","social","hashtags"],
+
+["📸","Background Remover","Background removal tool","ai","background"],
+
+["🔄","Image Format Converter","Image conversion tool","utility","imageconvert"],
+
+["📄","PDF Tools","PDF utilities","utility","pdf"],
+
+["🔢","All-in-One Calculator","Calculate anything","utility","calculator"],
+
+["💱","Currency Converter","Currency conversion","utility","currency"],
+
+["🌦️","Weather","Weather dashboard","utility","weather"],
+
+["📰","Gaming Updates","Gaming updates","gaming","updates"],
+
+["🎁","Giveaway Tool","Pick random winner","social","giveaway"],
+
+["🛒","Gaming Deals","Gaming deals","gaming","deals"],
+
+["💻","PC Build Calculator","Calculate PC budget","gaming","pc"],
+
+["🖥️","PC Compatibility Checker","Check components","gaming","compatibility"],
+
+["🎧","Gaming Headphones","Compare headphones","gaming","headphones"],
+
+["📱","Phone Comparison","Compare phones","utility","phone"],
+
+["🔥","Viral Topic Finder","Find content ideas","youtube","viral"],
+
+["💡","YouTube Ideas Generator","Generate video ideas","youtube","ideas"],
+
+["🎤","AI Voice Generator","Create voice prompts","ai","voice"],
+
+["🌐","Website Speed Checker","Check page timing","utility","speed"],
+
+["🔐","Password Generator","Generate password","utility","password"],
+
+["📱","QR Code Generator","Generate QR code","utility","qr"],
+
+["🔗","Link Shortener","Demo short link","utility","short"],
+
+["📅","Age Calculator","Calculate age","utility","age"],
+
+["⏳","Countdown Timer","Countdown timer","utility","timer"],
+
+["📚","Study Notes","Save notes","utility","notes"],
+
+["🧠","Quiz","Create quiz questions","utility","quiz"],
+
+["🏆","Leaderboard","Create leaderboard","gaming","leaderboard"]
+
+];
+
+const grid=document.getElementById("grid");
+
+function render(list){
+
+grid.innerHTML="";
+
+list.forEach((t,i)=>{
+
+let card=document.createElement("div");
+
+card.className="card";
+
+card.innerHTML=`
+
+<div class="icon">${t[0]}</div>
+
+<h3>${i+1}. ${t[1]}</h3>
+
+<p>${t[2]}</p>
+
+<button class="open">
+Open Tool →
+</button>
+
+`;
+
+card.onclick=()=>openTool(t);
+
+grid.appendChild(card);
+
+});
+
+}
+
+render(tools);
+
+function searchTools(){
+
+let q=document
+.getElementById("search")
+.value
+.toLowerCase();
+
+render(
+tools.filter(t=>
+t[1].toLowerCase().includes(q) ||
+t[2].toLowerCase().includes(q)
+)
+);
+
+}
+
+function filterTools(cat,btn){
+
+document
+.querySelectorAll(".cat")
+.forEach(x=>x.classList.remove("active"));
+
+btn.classList.add("active");
+
+render(
+cat==="all"
+?tools
+:tools.filter(t=>t[3]===cat)
+);
+
+}
+
+function openTool(t){
+
+document
+.getElementById("modal")
+.classList.add("show");
+
+document
+.getElementById("title")
+.innerText=t[0]+" "+t[1];
+
+document
+.getElementById("content")
+.innerHTML=getTool(t[4]);
+
+}
+
+function closeModal(){
+
+document
+.getElementById("modal")
+.classList.remove("show");
+
+}
+
+function getTool(type){
+
+if(type==="title")return`
+
+<input class="input" id="game" placeholder="Game name">
+
+<input class="input" id="topic" placeholder="Video topic">
+
+<button class="btn" onclick="titles()">
+Generate Titles
+</button>
+
+<div class="result" id="result"></div>
+
+`;
+
+if(type==="earnings")return`
+
+<input class="input" type="number" id="views" placeholder="Views">
+
+<input class="input" type="number" id="rpm" value="1" placeholder="RPM ($)">
+
+<button class="btn" onclick="earnings()">
+Calculate
+</button>
+
+<div class="result" id="result"></div>
+
+`;
+
+if(type==="views")return`
+
+<input class="input" type="number" id="v" placeholder="Views">
+
+<input class="input" type="number" id="m" placeholder="Earnings ($)">
+
+<button class="btn" onclick="rpm()">
+Calculate RPM
+</button>
+
+<div class="result" id="result"></div>
+
+`;
+
+if(type==="calculator")return`
+
+<input class="input" id="calc" placeholder="Example: 25*40+100/2">
+
+<button class="btn" onclick="calculate()">
+Calculate
+</button>
+
+<div class="result" id="result"></div>
+
+`;
+
+if(type==="password")return`
+
+<input class="input" type="number" id="len" value="16">
+
+<button class="btn" onclick="password()">
+Generate Password
+</button>
+
+<div class="result" id="result"></div>
+
+`;
+
+if(type==="age")return`
+
+<input class="input" type="date" id="dob">
+
+<button class="btn" onclick="age()">
+Calculate Age
+</button>
+
+<div class="result" id="result"></div>
+
+`;
+
+if(type==="timer")return`
+
+<input class="input" type="number" id="sec" value="60">
+
+<button class="btn" onclick="timer()">
+Start Timer
+</button>
+
+<div class="result" id="timer">
+00:00
+</div>
+
+`;
+
+if(type==="giveaway")return`
+
+<textarea
+class="textarea"
+id="names"
+placeholder="One name per line">
+</textarea>
+
+<button class="btn" onclick="winner()">
+Pick Winner 🎉
+</button>
+
+<div class="result" id="result"></div>
+
+`;
+
+if(type==="hashtags")return`
+
+<input class="input" id="htag" placeholder="Example: Car Simulator 2">
+
+<button class="btn" onclick="hashtags()">
+Generate Hashtags
+</button>
+
+<div class="result" id="result"></div>
+
+`;
+
+if(type==="bio")return`
+
+<input class="input" id="bname" placeholder="Your name">
+
+<input class="input" id="bwork" placeholder="Gaming / Creator">
+
+<button class="btn" onclick="bio()">
+Generate Bio
+</button>
+
+<div class="result" id="result"></div>
+
+`;
+
+if(type==="ideas")return`
+
+<input class="input" id="igame" placeholder="Game name">
+
+<button class="btn" onclick="ideas()">
+Generate Ideas
+</button>
+
+<div class="result" id="result"></div>
+
+`;
+
+if(type==="script")return`
+
+<input class="input" id="stopic" placeholder="Video topic">
+
+<button class="btn" onclick="script()">
+Generate Script
+</button>
+
+<div class="result" id="result"></div>
+
+`;
+
+if(type==="thumbnail")return`
+
+<input class="input" id="tgame" placeholder="Game name">
+
+<input class="input" id="ttopic" placeholder="Thumbnail idea">
+
+<button class="btn" onclick="thumb()">
+Create Prompt
+</button>
+
+<div class="result" id="result"></div>
+
+`;
+
+if(type==="logo")return`
+
+<input class="input" id="ltext" placeholder="Logo text">
+
+<button class="btn" onclick="logo()">
+Create Logo Idea
+</button>
+
+<div class="result" id="result"></div>
+
+`;
+
+if(type==="phone")return`
+
+<input class="input" id="p1" placeholder="Phone 1">
+
+<input class="input" id="p2" placeholder="Phone 2">
+
+<button class="btn" onclick="phone()">
+Compare
+</button>
+
+<div class="result" id="result"></div>
+
+`;
+
+if(type==="pc")return`
+
+<input class="input" type="number" id="cpu" placeholder="CPU ₹">
+
+<input class="input" type="number" id="gpu" placeholder="GPU ₹">
+
+<input class="input" type="number" id="ram" placeholder="RAM ₹">
+
+<input class="input" type="number" id="storage" placeholder="Storage ₹">
+
+<button class="btn" onclick="pc()">
+Calculate Budget
+</button>
+
+<div class="result" id="result"></div>
+
+`;
+
+if(type==="notes")return`
+
+<input class="input" id="nt" placeholder="Note title">
+
+<textarea
+class="textarea"
+id="nn"
+placeholder="Write notes...">
+</textarea>
+
+<button class="btn" onclick="saveNote()">
+Save Note
+</button>
+
+<div class="result" id="result"></div>
+
+`;
+
+return`
+
+<div class="result">
+
+🚀 ${type.toUpperCase()} TOOL
+
+This tool is ready for your custom feature.
+
+You can add your own API or functionality here.
+
+</div>
+
+`;
+
+}
+
+function out(x){
+
+document.getElementById("result").innerText=x
+
+}
+
+function titles(){
+
+let g=
+document.getElementById("game").value ||
+"Gaming";
+
+let t=
+document.getElementById("topic").value ||
+"Gameplay";
+
+out(
+
+`🔥 ${g} ${t} - INSANE Gameplay!
+
+😱 You Won't Believe What Happened in ${g}!
+
+🚀 ${g} ${t} Challenge!
+
+🏆 I Became the BEST in ${g}!
+
+💥 CRAZY ${g} Moments You Must See!`
+
+);
+
+}
+
+function earnings(){
+
+let v=
++document.getElementById("views").value||0;
+
+let r=
++document.getElementById("rpm").value||0;
+
+out(
+"Estimated Earnings: $"+
+((v/1000)*r).toFixed(2)
+);
+
+}
+
+function rpm(){
+
+let v=
++document.getElementById("v").value||0;
+
+let m=
++document.getElementById("m").value||0;
+
+out(
+"RPM: $"+
+((m/v)*1000).toFixed(2)
+);
+
+}
+
+function calculate(){
+
+try{
+
+out(
+"Answer: "+
+Function(
+'"use strict";return ('+
+document.getElementById("calc").value+
+')'
+)()
+);
+
+}
+
+catch(e){
+
+out("Invalid calculation");
+
+}
+
+}
+
+function password(){
+
+let chars=
+"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+
+let n=
+Math.min(
+50,
+Math.max(
+6,
++document.getElementById("len").value||16
+)
+);
+
+let p="";
+
+for(let i=0;i<n;i++){
+
+p+=chars[
+Math.floor(
+Math.random()*chars.length
+)
+];
+
+}
+
+out(p);
+
+}
+
+function age(){
+
+let d=
+new Date(
+document.getElementById("dob").value
+);
+
+let n=new Date();
+
+let a=
+n.getFullYear()-d.getFullYear();
+
+if(
+n.getMonth()<d.getMonth() ||
+(
+n.getMonth()==d.getMonth() &&
+n.getDate()<d.getDate()
+)
+)a--;
+
+out(
+"Your age is "+a+" years"
+);
+
+}
+
+function timer(){
+
+let s=
++document.getElementById("sec").value||60;
+
+clearInterval(window.timerID);
+
+window.timerID=setInterval(()=>{
+
+let m=Math.floor(s/60);
+
+let x=s%60;
+
+document.getElementById("timer").innerText=
+String(m).padStart(2,"0")+
+":"+
+String(x).padStart(2,"0");
+
+if(s<=0){
+
+clearInterval(window.timerID);
+
+alert("⏰ Time's Up!");
+
+}
+
+s--;
+
+},1000);
+
+}
+
+function winner(){
+
+let n=
+document.getElementById("names")
+.value
+.split("\n")
+.map(x=>x.trim())
+.filter(Boolean);
+
+out(
+n.length
+?
+"🎉 Winner: "+
+n[Math.floor(Math.random()*n.length)]
+:
+"Enter names first"
+);
+
+}
+
+function hashtags(){
+
+let x=
+document.getElementById("htag").value||
+"gaming";
+
+x=x.replace(/\s+/g,"");
+
+out(
+`#${x} #Gaming #GamingVideos #Gamer #Gameplay #YouTube #GamingCommunity #Viral #Shorts #Trending`
+);
+
+}
+
+function bio(){
+
+let n=
+document.getElementById("bname").value||
+"Creator";
+
+let w=
+document.getElementById("bwork").value||
+"Gaming";
+
+out(
+`🎮 ${n}
+
+🔥 ${w} Creator
+
+🚀 Creating • Gaming • Entertainment
+
+👇 Follow for more!`
+);
+
+}
+
+function ideas(){
+
+let g=
+document.getElementById("igame").value||
+"Gaming";
+
+out(
+`1. ${g} Challenge
+
+2. ${g} Funny Moments
+
+3. ${g} Fastest Car Test
+
+4. ${g} Noob vs Pro
+
+5. ${g} Secret Locations
+
+6. ${g} Best Cars/Weapons
+
+7. ${g} Impossible Challenge`
+);
+
+}
+
+function script(){
+
+let t=
+document.getElementById("stopic").value||
+"Gaming";
+
+out(
+`🎬 INTRO
+
+"Hello guys! Welcome back to the channel!"
+
+🔥 TOPIC
+
+Today we are going to ${t}.
+
+💥 MAIN PART
+
+Let's see what happens...
+
+🎯 END
+
+If you enjoyed the video, like and subscribe!`
+);
+
+}
+
+function thumb(){
+
+let g=
+document.getElementById("tgame").value||
+"Gaming";
+
+let t=
+document.getElementById("ttopic").value||
+"Epic Gameplay";
+
+out(
+`Create a high-energy YouTube gaming thumbnail for ${g}.
+
+Topic: ${t}.
+
+Dramatic lighting, huge bold text, cinematic background, shocked reaction, bright effects, ultra detailed, 16:9.`
+);
+
+}
+
+function logo(){
+
+let x=
+document.getElementById("ltext").value||
+"NYROX";
+
+out(
+`Modern gaming logo for "${x}", bold futuristic typography, lightning symbol, dark background, purple and cyan glow, premium esports style.`
+);
+
+}
+
+function phone(){
+
+out(
+document.getElementById("p1").value+
+" VS "+
+document.getElementById("p2").value+
+
+`\n\nCompare display, processor, camera, battery, charging, gaming performance and price.`
+);
+
+}
+
+function pc(){
+
+let ids=[
+"cpu",
+"gpu",
+"ram",
+"storage"
+];
+
+let total=
+ids.reduce(
+(s,id)=>
+s+
+(+document.getElementById(id).value||0),
+0
+);
+
+out(
+"Estimated PC Budget: ₹"+
+total.toLocaleString("en-IN")
+);
+
+}
+
+function saveNote(){
+
+let t=
+document.getElementById("nt").value;
+
+let n=
+document.getElementById("nn").value;
+
+localStorage.setItem(
+"nyroxNote",
+JSON.stringify({t,n})
+);
+
+out(
+"✅ Note saved successfully!"
+);
+
+}
+
+</script>
+
+</body>
+</html>
